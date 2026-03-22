@@ -1,9 +1,9 @@
 import React from 'react';
 
-function useEscapeKey(callback) {
+function useKeydown(key, callback) {
   React.useEffect(() => {
     function handleKeyDown(event) {
-      if (event.key === 'Escape') {
+      if (event.code === key || event.key === key) {
         callback();
       }
     }
@@ -12,7 +12,7 @@ function useEscapeKey(callback) {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [callback]);
+  }, [key, callback]);
 }
 
-export default useEscapeKey;
+export default useKeydown;
